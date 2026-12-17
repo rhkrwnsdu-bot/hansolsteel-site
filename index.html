@@ -472,6 +472,7 @@ h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
   -webkit-mask-image:radial-gradient(90% 80% at 70% 30%,#000,transparent 95%);
   mask-image:radial-gradient(90% 80% at 70% 30%,#000,transparent 95%);
 }
+.pinbox.has-photo{background-size:cover;background-position:center;background-repeat:no-repeat}
 .pinbox > *{position:relative}
 .pinbox .pin{width:30px;height:30px;color:var(--accentHi);margin-bottom:12px}
 .pinbox .pk{
@@ -1239,6 +1240,17 @@ footer{
     },{rootMargin:'-92px 0px -58% 0px',threshold:0});
     sections.forEach(function(s){ if(s) io.observe(s); });
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var hp=document.querySelector('.hero-photo');
+  var pb=document.querySelector('.pinbox');
+  var src=hp&&hp.getAttribute('src');
+  if(pb&&src){
+    pb.classList.add('has-photo');
+    pb.style.backgroundImage='linear-gradient(180deg,rgba(8,12,16,.80),rgba(8,12,16,.90)), url("'+src+'")';
+  }
 })();
 </script>
 </body>
