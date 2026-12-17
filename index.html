@@ -272,6 +272,12 @@ a{color:inherit}
 }
 .strip-set span::after{content:"";width:5px;height:5px;background:#5C686E;transform:rotate(45deg);margin-left:16px}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:700px){
+  .strip{overflow:visible}
+  .strip-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:2px}
+  .strip-set:last-child{display:none}
+  .strip-set span{padding:8px 10px}
+}
 @media (prefers-reduced-motion:reduce){
   .strip{overflow:visible}
   .strip-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:2px}
