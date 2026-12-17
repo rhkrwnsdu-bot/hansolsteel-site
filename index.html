@@ -258,12 +258,15 @@ a{color:inherit}
 .hazard{height:6px;background:repeating-linear-gradient(45deg,#E08A2C 0 10px,#12181D 10px 20px);opacity:.9}
 
 /* ---------- scrolling product strip ---------- */
-.strip{background:#0E1317;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+.strip{position:relative;background:#0E1317;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;z-index:2}
+.strip::before{left:0;background:linear-gradient(90deg,#0E1317,rgba(14,19,23,0))}
+.strip::after{right:0;background:linear-gradient(270deg,#0E1317,rgba(14,19,23,0))}
 .strip-track{display:flex;width:max-content;animation:marq 52s linear infinite}
 .strip-set{display:flex;align-items:center}
 .strip-set span{
   display:inline-flex;align-items:center;gap:16px;
-  padding:11px 0 11px 16px;
+  padding:11px 18px 11px 18px;
   font-family:var(--font-cond);
   font-size:12px;letter-spacing:.14em;color:#9DA7AD;white-space:nowrap;
 }
